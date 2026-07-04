@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Course Registration Success</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(-45deg,#0f172a,#2563eb,#06b6d4,#9333ea);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+perspective:1200px;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.box{
+position:relative;
+width:500px;
+padding:45px;
+text-align:center;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(18px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,.3);
+box-shadow:0 30px 60px rgba(0,0,0,.35);
+transform-style:preserve-3d;
+animation:float 4s ease-in-out infinite;
+}
+
+.box:hover{
+transform:rotateX(8deg) rotateY(-8deg) scale(1.04);
+transition:.4s;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+h1{
+font-size:52px;
+font-weight:800;
+color:#fff;
+text-shadow:
+0 5px 10px rgba(0,0,0,.4),
+0 0 20px #00e5ff,
+0 0 40px #00e5ff;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:
+0 0 10px #fff,
+0 0 20px #00e5ff;
+}
+to{
+text-shadow:
+0 0 20px #fff,
+0 0 50px #00e5ff,
+0 0 80px #00e5ff;
+}
+}
+
+#msg{
+margin-top:20px;
+font-size:24px;
+color:white;
+line-height:1.6;
+}
+
+.success{
+margin-top:20px;
+font-size:90px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-18px);
+}
+}
+
+button{
+margin-top:35px;
+padding:15px 40px;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+color:white;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+transition:.3s;
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+button:hover{
+transform:translateY(-5px) scale(1.08);
+box-shadow:0 20px 35px rgba(0,0,0,.4);
+}
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.25);
+animation:move 8s linear infinite;
+}
+
+.circle:nth-child(1){
+width:90px;
+height:90px;
+left:10%;
+top:10%;
+}
+
+.circle:nth-child(2){
+width:60px;
+height:60px;
+right:15%;
+bottom:20%;
+animation-duration:10s;
+}
+
+.circle:nth-child(3){
+width:120px;
+height:120px;
+left:70%;
+top:70%;
+animation-duration:12s;
+}
+
+@keyframes move{
+0%{
+transform:translateY(0) rotate(0deg);
+}
+100%{
+transform:translateY(-1000px) rotate(360deg);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="box">
+
+<div class="success">🎓🏆🎉</div>
+
+<h1>Congratulations!</h1>
+
+<p id="msg"></p>
+
+<button onclick="window.location.href='index.html'">
+Back To Home
+</button>
+
+</div>
+
+<script>
+
+let student = localStorage.getItem("studentName") || "Student";
+
+document.getElementById("msg").innerHTML =
+student + "<br><br>🎉 You are successfully selected for your course.<br>We wish you all the best for your learning journey!";
+
+</script>
+
+</body>
+</html>

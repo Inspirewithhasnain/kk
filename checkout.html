@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout</title>
+
+<style>
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(-45deg,#0f172a,#2563eb,#06b6d4,#7c3aed);
+background-size:400% 400%;
+animation:bgAnimation 10s ease infinite;
+perspective:1200px;
+overflow:hidden;
+}
+
+@keyframes bgAnimation{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.form{
+width:420px;
+padding:35px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,.2);
+box-shadow:0 25px 45px rgba(0,0,0,.3);
+transform-style:preserve-3d;
+animation:float 4s ease-in-out infinite;
+transition:.4s;
+}
+
+.form:hover{
+transform:rotateX(8deg) rotateY(-8deg) scale(1.03);
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+.form h2{
+text-align:center;
+color:#fff;
+margin-bottom:25px;
+font-size:30px;
+font-weight:700;
+text-shadow:0 5px 10px rgba(0,0,0,.4);
+}
+
+.form input{
+width:100%;
+padding:15px;
+margin:12px 0;
+border:none;
+border-radius:12px;
+outline:none;
+font-size:16px;
+background:rgba(255,255,255,.25);
+color:#fff;
+transition:.3s;
+}
+
+.form input::placeholder{
+color:#eee;
+}
+
+.form input:focus{
+background:#fff;
+color:#111;
+transform:translateZ(20px) scale(1.03);
+box-shadow:0 0 20px rgba(255,255,255,.6);
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:#fff;
+transition:.3s;
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+button:hover{
+transform:translateY(-5px) scale(1.05);
+box-shadow:0 20px 35px rgba(0,0,0,.4);
+background:linear-gradient(45deg,#0072ff,#00c6ff);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="form">
+
+<h2>Course Registration</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<button onclick="submitForm()">
+Submit
+</button>
+
+</div>
+
+<script>
+
+function submitForm(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+
+if(name=="" || email=="" || phone==""){
+
+alert("Please fill all fields.");
+
+return;
+
+}
+
+// Student Name Save
+localStorage.setItem("studentName",name);
+
+// Success Page
+window.location.href="success.html";
+
+}
+
+</script>
+
+</body>
+</html>

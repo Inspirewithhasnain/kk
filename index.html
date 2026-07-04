@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 MHH COURSES</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#1e3a8a;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+font-size:30px;
+}
+
+.search{
+padding:10px 15px;
+width:280px;
+border:none;
+border-radius:8px;
+font-size:16px;
+outline:none;
+}
+
+.container{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+padding:20px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.card-body{
+padding:15px;
+}
+
+.card-body h3{
+margin-bottom:10px;
+}
+
+.price{
+font-size:22px;
+font-weight:bold;
+color:#0d9488;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:8px;
+font-size:16px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.cart{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+height:fit-content;
+position:sticky;
+top:20px;
+}
+
+.cart h2{
+margin-bottom:20px;
+}
+
+.cart-items{
+margin-bottom:20px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 0;
+border-bottom:1px solid #ddd;
+}
+
+.total{
+font-size:24px;
+font-weight:bold;
+margin:20px 0;
+}
+
+.checkout{
+background:#16a34a;
+margin-bottom:10px;
+}
+
+.print{
+background:#ef4444;
+}
+
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+header{
+flex-direction:column;
+gap:15px;
+}
+
+.search{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<h1>🎓 MHH COURSES</h1>
+
+<input
+type="text"
+class="search"
+placeholder="Search Courses..."
+id="search">
+
+</header>
+
+<div class="container">
+
+<div class="products" id="products">
+
+<div class="card">
+<img src="c8d8dff3-0163-4f6c-8a56-c7e7504dec9a.png">
+<div class="card-body">
+<h3>HTML & CSS</h3>
+<div class="price">Rs.3000
+    <br>
+    Duration 4 months
+
+</div>
+<button onclick="addToCart('HTML & CSS',3000)">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="641d4e2a-dc56-40c0-a14e-e033e3225ca7.png">
+<div class="card-body">
+<h3>JavaScript</h3>
+<div class="price">Rs.5000
+    <br>
+    Duration 6 months
+</div>
+<button onclick="addToCart('JavaScript',5000)">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="ad3a9099-ab7a-4923-a1ac-0a44bbe2ba4a.png">
+<div class="card-body">
+<h3>Python</h3>
+<div class="price">Rs.7000
+    <br>
+    Duration 10 months
+</div>
+<button onclick="addToCart('Python',7000)">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="6419a2ea-d558-4683-877a-aef0cde94d51.png">
+<div class="card-body">
+<h3>React JS</h3>
+<div class="price">Rs.8000
+      <br>
+    Duration 1 years
+</div>
+<button onclick="addToCart('React JS',8000)">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="3eda0cf1-13f5-4613-8536-14d1923beaaf.png">
+<div class="card-body">
+<h3>PHP & MySQL</h3>
+<div class="price">Rs.6000
+         <br>
+    Duration 2 months
+</div>
+<button onclick="addToCart('PHP',6000)">Add To Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="abc51c4e-a355-4ff6-8f59-39d8ec0473c6.png">
+<div class="card-body">
+<h3>Node JS</h3>
+<div class="price">Rs.8500
+         <br>
+    Duration 1 years
+</div>
+<button onclick="addToCart('Node JS',8500)">Add To Cart</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 Cart</h2>
+
+<div class="cart-items" id="cartItems">
+Empty Cart
+</div>
+
+<div class="total">
+Total: Rs.<span id="total">0</span>
+</div>
+
+<button class="checkout" onclick="goToCheckout()">
+    Checkout
+</button>
+
+
+<button class="print">
+Print Receipt
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const courses = [
+  {name:"HTML & CSS", price:3000},
+  {name:"JavaScript", price:5000},
+  {name:"Python", price:7000},
+  {name:"React JS", price:8000},
+  {name:"PHP", price:6000},
+  {name:"Node JS", price:8500}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, price){
+
+    let item = cart.find(c => c.name === name);
+
+    if(item){
+        item.qty++;
+    }else{
+        cart.push({
+            name:name,
+            price:price,
+            qty:1
+        });
+    }
+
+    saveCart();
+    displayCart();
+
+}
+
+function increase(index){
+
+    cart[index].qty++;
+    saveCart();
+    displayCart();
+
+}
+
+function decrease(index){
+
+    if(cart[index].qty>1){
+        cart[index].qty--;
+    }else{
+        cart.splice(index,1);
+    }
+
+    saveCart();
+    displayCart();
+
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    saveCart();
+    displayCart();
+
+}
+
+function displayCart(){
+
+let cartItems=document.getElementById("cartItems");
+let total=document.getElementById("total");
+
+cartItems.innerHTML="";
+
+if(cart.length===0){
+
+cartItems.innerHTML="<h3>Empty Cart</h3>";
+total.innerHTML="0";
+return;
+
+}
+
+let grandTotal=0;
+
+cart.forEach((item,index)=>{
+
+grandTotal+=item.price*item.qty;
+
+cartItems.innerHTML+=`
+
+<div class="cart-item">
+
+<div>
+
+<b>${item.name}</b><br>
+
+Rs.${item.price}
+
+</div>
+
+<div>
+
+<button onclick="decrease(${index})">-</button>
+
+<span style="padding:8px;">${item.qty}</span>
+
+<button onclick="increase(${index})">+</button>
+
+<br><br>
+
+<button onclick="removeItem(${index})"
+style="background:red;padding:6px 10px;width:auto;">
+Remove
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+total.innerHTML=grandTotal;
+
+}
+
+function goToCheckout(){
+
+    if(cart.length===0){
+        alert("Cart is Empty");
+        return;
+    }
+
+    // Cart Save
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Checkout Page
+    window.location.href = "checkout.html";
+}
+
+document.querySelector(".print").onclick=function(){
+
+window.print();
+
+}
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let title=card.querySelector("h3").innerText.toLowerCase();
+
+if(title.indexOf(value)>-1){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+});
+
+displayCart();
+
+</script>
+
+</body>
+</html>
